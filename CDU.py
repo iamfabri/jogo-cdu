@@ -1,10 +1,19 @@
 import random
 import sys
+from datetime import datetime
 
 
 nome = input("Olá. Que bom ter você aqui. Qual é o seu nome? ")
-print(f"Boa tarde, {nome}. Vamos jogar o jogo da Centena, Dezena e Unidade!")
-print("Digite 'sair' a qualquer momento para encerrar.")
+hora = datetime.now().hour
+if 5 <= hora < 12:
+    saudacao = "Bom dia"
+elif 12 <= hora < 18:
+    saudacao = "Boa tarde"
+else:
+    saudacao = "Boa noite"
+
+print(f"{saudacao}, {nome}. Vamos jogar o jogo da Centena, Dezena e Unidade!")
+print("Digite 'sair' a qualquer momento para encerrar.\n")
 
 
 def perguntar(texto):
@@ -32,12 +41,12 @@ while True:
         continue
 
     texto = str(numero).zfill(3)
-    print("Número:", numero)
+    print("Número:", numero, end="\n\n")
 
     for pergunta, digito in zip(perguntas, texto):
         while perguntar(pergunta) != digito:
             print("Tente de novo!")
-        print(f"Acertou, {nome}!")
+        print(f"Acertou, {nome}!\n")
 
     decisao = perguntar("Deseja jogar novamente? [s/n] ")
     if decisao.lower() != "s":
@@ -46,6 +55,7 @@ while True:
     novo_nome = perguntar("Nome do próximo jogador (Enter para continuar o mesmo): ")
     if novo_nome != "":
         nome = novo_nome
+    print()
 
 
 print(f"Até a próxima, {nome}!")
